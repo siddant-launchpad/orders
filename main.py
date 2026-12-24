@@ -15,6 +15,8 @@ def ready():
     if HAS_DB:
         with psycopg.connect() as conn:
             conn.execute("CREATE TABLE IF NOT EXISTS visits (id int PRIMARY KEY, total bigint NOT NULL)")
+            if os.getenv("PREVIEW"):   # the copy of a pull request starts with test data, never with real data
+                conn.execute("INSERT INTO visits VALUES (1, 100) ON CONFLICT DO NOTHING")
 
 
 app = create_app(ready=ready)
@@ -32,4 +34,4 @@ def home():
     except psycopg.OperationalError as exc:
         log_event("database unavailable", logging.ERROR, error=type(exc).__name__)
         raise HTTPException(503, "database unavailable") from exc
-    return {"service": SERVICE, "visits": total}
+    return {"service": SERVICE, "visits": total, "preview": bool(os.getenv("PREVIEW"))}
