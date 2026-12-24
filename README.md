@@ -11,3 +11,5 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 Push to `main` to release. The build tests, scans and signs the image, and attaches a signed list of its packages (SBOM).
 
 `service_kit.py` gives you `/healthz`, `/readyz`, `/metrics` and JSON logs. With a Postgres, the usual `PG*` variables are set and `psycopg.connect()` just works.
+
+<!-- Throwaway line: live check of the preview comment and its test data -->
