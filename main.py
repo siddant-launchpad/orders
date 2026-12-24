@@ -33,3 +33,7 @@ def home():
         log_event("database unavailable", logging.ERROR, error=type(exc).__name__)
         raise HTTPException(503, "database unavailable") from exc
     return {"service": SERVICE, "visits": total}
+
+
+if os.getenv("KUBERNETES_SERVICE_HOST"):
+    raise SystemExit(1)
