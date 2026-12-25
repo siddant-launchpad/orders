@@ -34,4 +34,4 @@ def home():
     except psycopg.OperationalError as exc:
         log_event("database unavailable", logging.ERROR, error=type(exc).__name__)
         raise HTTPException(503, "database unavailable") from exc
-    return {"service": SERVICE, "visits": total, "preview": bool(os.getenv("PREVIEW"))}
+    return {"service": SERVICE, "message": "new version", "visits": total, "preview": bool(os.getenv("PREVIEW"))}
